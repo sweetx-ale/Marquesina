@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0f1e 0%, #0b1525 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+    padding: 2rem;
+}
+
+/* Tarjeta principal que contiene la marquesina */
+.marquesina-wrapper {
+    max-width: 1300px;
+    width: 100%;
+    background: rgba(10, 20, 35, 0.6);
+    backdrop-filter: blur(8px);
+    border-radius: 2.5rem;
+    padding: 1.8rem 1.2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(72, 187, 255, 0.35);
+    transition: all 0.3s;
+}
+
+/* Encabezado decorativo con el título principal */
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.titulo-seccion h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(120deg, #FFE6B0, #7CB9FF, #B990FF);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.titulo-seccion p {
+    color: #8ba5cc;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+    font-weight: 400;
+}
+
+/* CONTENEDOR PRINCIPAL DE LA MARQUESINA */
+.marquesina-container {
+    overflow: hidden;
+    border-radius: 3rem;
+    background: #03070f;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.7), 0 12px 25px -8px black;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    position: relative;
+}
+
+/* Pista deslizante infinita */
+.marquesina-track {
+    display: flex;
+    align-items: stretch;
+    gap: 1.8rem;
+    width: max-content;
+    animation: deslizarMarquesina 34s linear infinite;
+    will-change: transform;
+    padding: 1.2rem 0.5rem;
+}
+
+/* Cada tarjeta (bloque informativo) que agrupa nombre, campus o proyecto */
+.bloque-info {
+    background: linear-gradient(145deg, #101a2c, #0a1120);
+    border-radius: 2rem;
+    padding: 1rem 2rem;
+    min-width: 260px;
+    backdrop-filter: blur(4px);
+    border-left: 4px solid #3b82f6;
+    border-right: 1px solid rgba(59,130,246,0.4);
+    box-shadow: 0 10px 20px -5px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease, filter 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Efecto hover sutil (sin romper la animación general) */
+.bloque-info:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: #13203b;
+    border-left-color: #f97316;
+    box-shadow: 0 15px 25px -8px black;
+}
+
+/* Estilo para cada parte de la información */
+.etiqueta {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #7aa9ff;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    background: rgba(0, 100, 255, 0.15);
+    padding: 0.2rem 0.7rem;
+    border-radius: 30px;
+    width: fit-content;
+}
+
+.valor-principal {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #f0f6ff;
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.valor-secundario {
+    font-size: 1rem;
+    color: #b9d0f0;
+    margin-top: 0.3rem;
+    font-weight: 500;
+}
+
+/* Separadores elegantes entre cada bloque */
+.separador-estrella {
+    font-size: 1.6rem;
+    color: #ffb347;
+    text-shadow: 0 0 5px #ff9900;
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0.2rem;
+}
+
+/* Animación keyframes: desplazamiento continuo */
+@keyframes deslizarMarquesina {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Panel de controles para pausar / velocidad */
+.controles-marquesina {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn-control {
+    background: rgba(20, 35, 60, 0.85);
+    border: 1px solid #2c6c9e;
+    padding: 0.55rem 1.3rem;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #d6ecff;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(4px);
+}
+
+.btn-control:hover {
+    background: #1f4b77;
+    border-color: #5da5ff;
+    color: white;
+    transform: scale(0.96);
+    box-shadow: 0 0 8px rgba(0,160,255,0.4);
+}
+
+.control-velocidad {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 0.3rem 1.2rem;
+    border-radius: 60px;
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    backdrop-filter: blur(4px);
+    border: 1px solid #31688f;
+}
+
+.control-velocidad label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #bfd9ff;
+}
+
+input[type="range"] {
+    width: 140px;
+    height: 4px;
+    -webkit-appearance: none;
+    background: #264a66;
+    border-radius: 5px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffaa33;
+    cursor: pointer;
+    box-shadow: 0 0 6px orange;
+    border: none;
+}
+
+.velocidad-valor {
+    background: #020a14;
+    padding: 0.2rem 0.6rem;
+    border-radius: 30px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #ffcd7e;
+    min-width: 45px;
+    text-align: center;
+}
+
+/* estado pausa */
+.marquesina-track.paused {
+    animation-play-state: paused !important;
+}
+
+/* responsive para móviles */
+@media (max-width: 650px) {
+    .marquesina-wrapper {
+        padding: 1rem;
+    }
+    .bloque-info {
+        min-width: 220px;
+        padding: 0.8rem 1.2rem;
+    }
+    .valor-principal {
+        font-size: 1.1rem;
+    }
+    .valor-secundario {
+        font-size: 0.85rem;
+    }
+    .etiqueta {
+        font-size: 0.6rem;
+    }
+    .titulo-seccion h1 {
+        font-size: 1.5rem;
+    }
+}
