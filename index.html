@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Marquesina | Portafolio JS - Alejandra Zarina</title>
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="marquesina-wrapper">
+    <div class="titulo-seccion">
+        <h1>📌 MARQUESINA · PORTAFOLIO JS</h1>
+        <p>Información personal | Datos académicos | Proyecto destacado</p>
+    </div>
+
+    <div class="marquesina-container">
+        <div class="marquesina-track" id="trackMarquesina">
+            <!-- ============================================== -->
+            <!-- PRIMER BLOQUE: NOMBRE COMPLETO (separado)       -->
+            <!-- ============================================== -->
+            <div class="bloque-info">
+                <span class="etiqueta">🧑‍🎓 NOMBRE COMPLETO</span>
+                <div class="valor-principal">ALEJANDRA ZARINA</div>
+                <div class="valor-secundario">LÓPEZ PONCE</div>
+            </div>
+            <div class="separador-estrella">✦</div>
+
+            <!-- ============================================== -->
+            <!-- SEGUNDO BLOQUE: CAMPUS (TEXCOCO)                -->
+            <!-- ============================================== -->
+            <div class="bloque-info">
+                <span class="etiqueta">📍 CAMPUS</span>
+                <div class="valor-principal">TEXCOCO</div>
+                <div class="valor-secundario">Estado de México</div>
+            </div>
+            <div class="separador-estrella">✦</div>
+
+            <!-- ============================================== -->
+            <!-- TERCER BLOQUE: NOMBRE DEL PROYECTO              -->
+            <!-- ============================================== -->
+            <div class="bloque-info">
+                <span class="etiqueta">🚀 PROYECTO</span>
+                <div class="valor-principal">PORTAFOLIO JS</div>
+                <div class="valor-secundario">Desarrollo web · Interactivo</div>
+            </div>
+            <div class="separador-estrella">✦</div>
+
+            <!-- ============================================== -->
+            <!-- REFUERZO: DATOS ADICIONALES (opcional pero mantiene coherencia y estilo) -->
+            <!-- ============================================== -->
+            <div class="bloque-info">
+                <span class="etiqueta">💻 TECNOLOGÍAS</span>
+                <div class="valor-principal">HTML5 + CSS3</div>
+                <div class="valor-secundario">JavaScript ES6 · Animaciones</div>
+            </div>
+            <div class="separador-estrella">✦</div>
+
+            <div class="bloque-info">
+                <span class="etiqueta">📅 FECHA</span>
+                <div class="valor-principal">ABRIL 2026</div>
+                <div class="valor-secundario">Proyecto dinámico</div>
+            </div>
+            <div class="separador-estrella">✦</div>
+        </div>
+    </div>
+
+    <div class="controles-marquesina">
+        <button class="btn-control" id="btnPausaReanudar">⏸️ Pausar</button>
+        <div class="control-velocidad">
+            <label>⚙️ Velocidad</label>
+            <input type="range" id="sliderVelocidad" min="12" max="55" step="1" value="34">
+            <span id="valorVelocidad" class="velocidad-valor">34s</span>
+        </div>
+        <button class="btn-control" id="btnResetVelocidad">⟳ Restablecer</button>
+    </div>
+</div>
+
+<!-- JS externo -->
+<script src="script.js"></script>
+</body>
+</html>
